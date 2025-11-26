@@ -398,6 +398,32 @@
     display: block;
 }
 
+.test-detail-page .skill-card-link {
+    margin-top: 16px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+    background: rgba(37, 99, 235, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.test-detail-page .skill-card-link i {
+    color: inherit;
+}
+
+.test-detail-page .skill-card-link:hover {
+    background: rgba(37, 99, 235, 0.18);
+    transform: translateY(-1px);
+}
+
 .test-detail-page .detail-item {
     display: flex;
     justify-content: space-between;

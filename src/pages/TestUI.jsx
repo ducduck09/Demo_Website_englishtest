@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../styles/TestUI.css';
+import SectionNavigation from '../components/SectionNavigation';
 
 function TestUI() {
   const navigate = useNavigate();
@@ -230,6 +231,7 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
 
   return (
     <div className="test-ui-page">
+      <SectionNavigation currentSection="reading" />
       {/* Top Bar */}
       <div className="top-bar">
         <div className="top-bar-left">

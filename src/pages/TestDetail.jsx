@@ -49,19 +49,6 @@ function TestDetail() {
       },
       {
         id: 3,
-        name: 'Writing',
-        icon: 'fa-pen',
-        color: 'writing',
-        time: '60 phút',
-        details: {
-          questions: '2 tasks',
-          task1: '150 từ (Report/Graph/Chart)',
-          task2: '250 từ (Essay)',
-          scoring: 'Band 0-9 (4 tiêu chí)'
-        }
-      },
-      {
-        id: 4,
         name: 'Speaking',
         icon: 'fa-microphone',
         color: 'speaking',
@@ -71,6 +58,19 @@ function TestDetail() {
           part1: 'Introduction & Interview (4-5 phút)',
           part2: 'Long turn (3-4 phút)',
           part3: 'Discussion (4-5 phút)'
+        }
+      },
+      {
+        id: 4,
+        name: 'Writing',
+        icon: 'fa-pen',
+        color: 'writing',
+        time: '60 phút',
+        details: {
+          questions: '2 tasks',
+          task1: '150 từ (Report/Graph/Chart)',
+          task2: '250 từ (Essay)',
+          scoring: 'Band 0-9 (4 tiêu chí)'
         }
       }
     ],
@@ -133,6 +133,13 @@ function TestDetail() {
     ]
   };
 
+  const sectionRoutes = {
+    Listening: (testId) => `/test/${testId}/listening`,
+    Reading: (testId) => `/test/${testId}/reading`,
+    Writing: (testId) => `/test/${testId}/writing`,
+    Speaking: (testId) => `/test/${testId}/speaking`
+  };
+
   const toggleSkill = (skillId) => {
     if (expandedSkills.includes(skillId)) {
       setExpandedSkills(expandedSkills.filter(id => id !== skillId));
@@ -143,7 +150,14 @@ function TestDetail() {
 
   const handleStartTest = () => {
     if (window.confirm('Bạn có chắc chắn muốn bắt đầu bài test? Bài test không thể tạm dừng sau khi bắt đầu.')) {
-      navigate(`/test/${id}/start`);
+      navigate(`/test/${id}/listening`);
+    }
+  };
+
+  const handleOpenSection = (sectionName) => {
+    const buildPath = sectionRoutes[sectionName];
+    if (buildPath) {
+      navigate(buildPath(id));
     }
   };
 
@@ -277,6 +291,17 @@ function TestDetail() {
                         </div>
                       ))}
                     </div>
+                    <button
+                      type="button"
+                      className="skill-card-link"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenSection(skill.name);
+                      }}
+                    >
+                      Mở phần {skill.name}
+                      <i className="fas fa-arrow-right"></i>
+                    </button>
                   </div>
                 ))}
               </div>

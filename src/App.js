@@ -24,6 +24,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/test/:id" element={<TestDetail />} />
           <Route path="/test/:id/start" element={<TestUI />} />
+          <Route path="/test/:id/reading" element={<TestUI />} />
           <Route path="/test/:id/listening" element={<ListeningTest />} />
           <Route path="/test/:id/writing" element={<WritingTest />} />
           <Route path="/test/:id/speaking" element={<SpeakingTest />} />

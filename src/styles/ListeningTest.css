@@ -74,6 +74,10 @@
     padding-bottom: 100px;
 }
 
+.listening-section-nav {
+    margin-bottom: 24px;
+}
+
 /* Instructions Section */
 .listening-test-page .instructions-section {
     max-width: 900px;

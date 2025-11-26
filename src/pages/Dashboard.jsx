@@ -145,7 +145,7 @@ const Dashboard = () => {
 
   const handleStartTest = (testId, e) => {
     e.stopPropagation();
-    navigate(`/test/${testId}/start`);
+    navigate(`/test/${testId}/listening`);
   };
 
   const getDifficultyColor = (difficulty) => {

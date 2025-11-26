@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../styles/WritingTest.css';
+import SectionNavigation from '../components/SectionNavigation';
 
 function WritingTest() {
   const navigate = useNavigate();
@@ -255,6 +256,8 @@ The United States started at a relatively low 8% in 2010 but showed remarkable p
           </div>
         </div>
       </div>
+
+      <SectionNavigation currentSection="writing" className="section-navigation--writing" />
 
       {/* Sidebar Toggle */}
       <button 

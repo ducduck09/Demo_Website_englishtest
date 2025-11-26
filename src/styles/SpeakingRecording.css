@@ -198,9 +198,19 @@
   color: var(--text-secondary);
 }
 
+/* Section Navigation Wrapper */
+.section-navigation-floating {
+  margin-top: 144px;
+  padding: 0 32px;
+}
+
+.section-navigation-floating .section-navigation {
+  margin-bottom: 0;
+}
+
 /* Main Container */
 .main-container {
-  margin-top: 144px;
+  margin-top: 24px;
   padding: 32px;
   display: flex;
   gap: 24px;
@@ -533,11 +543,23 @@
 .stop-btn {
   background: #FEF3C7;
   color: #92400E;
+  
+  .progress-section {
+    margin: 0;
+    max-width: 100%;
+  }
+  
   border-color: var(--warning-amber);
 }
 
 .stop-btn:hover {
   background: #FDE68A;
+  
+  .section-navigation-floating {
+    margin-top: 160px;
+    padding: 0 16px;
+  }
+  
   transform: translateY(-1px);
 }
 
@@ -798,8 +820,13 @@
     max-width: 100%;
   }
 
+  .section-navigation-floating {
+    margin-top: 160px;
+    padding: 0 16px;
+  }
+
   .main-container {
-    margin-top: 200px;
+    margin-top: 16px;
     padding: 16px;
   }
 

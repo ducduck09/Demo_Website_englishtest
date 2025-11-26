@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../styles/TestPreview.css';
 
 const TestPreview = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const navigate = useNavigate();
 
   const tests = [
     {
+      id: 1,
       title: 'TOEIC Practice Test #1',
       difficulty: 'beginner',
       difficultyText: 'Cơ bản',
@@ -15,6 +18,7 @@ const TestPreview = () => {
       gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
     },
     {
+      id: 2,
       title: 'IELTS Reading Practice',
       difficulty: 'intermediate',
       difficultyText: 'Trung bình',
@@ -24,6 +28,7 @@ const TestPreview = () => {
       gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
     },
     {
+      id: 3,
       title: 'Business English Advanced',
       difficulty: 'advanced',
       difficultyText: 'Nâng cao',
@@ -33,6 +38,7 @@ const TestPreview = () => {
       gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
     },
     {
+      id: 4,
       title: 'Grammar Fundamentals',
       difficulty: 'beginner',
       difficultyText: 'Cơ bản',
@@ -101,7 +107,11 @@ const TestPreview = () => {
                       <span className="skill-tag" key={i}>{skill}</span>
                     ))}
                   </div>
-                  <button className="test-card-cta">
+                  <button
+                    type="button"
+                    className="test-card-cta"
+                    onClick={() => navigate(`/test/${test.id}`)}
+                  >
                     Bắt đầu làm bài <i className="fas fa-arrow-right"></i>
                   </button>
                 </div>

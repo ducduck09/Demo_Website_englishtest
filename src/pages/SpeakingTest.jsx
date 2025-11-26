@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../styles/SpeakingTest.css';
+import SectionNavigation from '../components/SectionNavigation';
 
 function SpeakingTest() {
   const navigate = useNavigate();
@@ -249,6 +250,10 @@ function SpeakingTest() {
           </div>
           <div className="timer-label-small">remaining</div>
         </div>
+      </div>
+
+      <div className="section-navigation-floating">
+        <SectionNavigation currentSection="speaking" />
       </div>
 
       {/* Main Container */}

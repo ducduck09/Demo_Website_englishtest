@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../styles/ListeningTest.css';
+import SectionNavigation from '../components/SectionNavigation';
 
 function ListeningTest() {
   const navigate = useNavigate();
@@ -256,6 +257,7 @@ function ListeningTest() {
       </div>
 
       <div className="listening-container">
+        <SectionNavigation currentSection="listening" className="listening-section-nav" />
         {/* Instructions Section */}
         <div className="instructions-section">
           <button 
