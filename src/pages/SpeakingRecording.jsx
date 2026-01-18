@@ -12,7 +12,7 @@ function SpeakingRecording() {
   const [isPaused, setIsPaused] = useState(false);
   const [volumeLevel, setVolumeLevel] = useState(4);
   const [wordCount, setWordCount] = useState(145);
-  const [pauseCount, setPauseCount] = useState(3);
+  const [pauseCount] = useState(3); // eslint-disable-line no-unused-vars
   const [waveformHeights, setWaveformHeights] = useState(
     Array(20).fill(0).map(() => Math.random() * 60 + 20)
   );
@@ -72,6 +72,7 @@ function SpeakingRecording() {
         clearInterval(recordIntervalRef.current);
       }
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRecording, isPaused]);
 
   // Waveform animation

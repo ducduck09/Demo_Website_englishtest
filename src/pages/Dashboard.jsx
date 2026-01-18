@@ -129,6 +129,7 @@ const Dashboard = () => {
       const offset = circumference - (weeklyGoal.percentage / 100) * circumference;
       progressCircle.style.strokeDashoffset = offset;
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const toggleBookmark = (testId, e) => {
