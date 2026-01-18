@@ -144,6 +144,7 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
     }, 1000);
 
     return () => clearInterval(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Auto-save simulation
@@ -155,6 +156,7 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
     }, 30000); // Every 30 seconds
 
     return () => clearInterval(autoSave);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answers]);
 
   const formatTime = (seconds) => {

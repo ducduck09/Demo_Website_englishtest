@@ -18,18 +18,18 @@ const Footer = () => {
               Nền tảng học tiếng Anh trực tuyến hàng đầu Việt Nam
             </p>
             <div className="flex gap-3">
-              <a href="#" className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]">
+              <button className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]" aria-label="Facebook">
                 <i className="fab fa-facebook-f"></i>
-              </a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]">
+              </button>
+              <button className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]" aria-label="Twitter">
                 <i className="fab fa-twitter"></i>
-              </a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]">
+              </button>
+              <button className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]" aria-label="Instagram">
                 <i className="fab fa-instagram"></i>
-              </a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]">
+              </button>
+              <button className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white no-underline transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-[3px]" aria-label="YouTube">
                 <i className="fab fa-youtube"></i>
-              </a>
+              </button>
             </div>
           </div>
           

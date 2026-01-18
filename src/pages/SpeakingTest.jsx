@@ -7,7 +7,7 @@ function SpeakingTest() {
   const { id } = useParams();
 
   // State management
-  const [currentPart, setCurrentPart] = useState(2);
+  const [currentPart] = useState(2); // eslint-disable-line no-unused-vars
   const [phase, setPhase] = useState('preparation');
   const [prepTime, setPrepTime] = useState(58);
   const [mainTime, setMainTime] = useState(825);
@@ -190,6 +190,7 @@ function SpeakingTest() {
     navigate(`/test/${id}/results`);
   };
 
+  // eslint-disable-next-line no-unused-vars
   const handleRerecord = () => {
     if (rerecordAttempts > 0) {
       setRecordTime(120);

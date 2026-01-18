@@ -22,6 +22,7 @@ function ListeningTest() {
   const [highlightedQuestion, setHighlightedQuestion] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
 
+  // eslint-disable-next-line no-unused-vars
   const audioRef = useRef(null);
 
   // Test data

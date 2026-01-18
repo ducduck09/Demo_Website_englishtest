@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 function TestDetail() {
   const navigate = useNavigate();
@@ -201,12 +201,12 @@ function TestDetail() {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>
+          <button className="flex items-center gap-3" onClick={() => navigate('/dashboard')}>
             <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
               <i className="fas fa-graduation-cap text-white text-lg"></i>
             </div>
             <div className="text-xl font-bold text-gray-900">EnglishTest <span className="text-blue-500">Pro</span></div>
-          </a>
+          </button>
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">NA</div>
             <div className="text-sm font-medium text-gray-700">Nguyen Van A</div>
@@ -218,9 +218,9 @@ function TestDetail() {
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 py-3">
           <div className="flex items-center gap-2 text-sm">
-            <a href="#" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }} className="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition-colors">
+            <button onClick={() => navigate('/dashboard')} className="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition-colors">
               <i className="fas fa-home"></i> Dashboard
-            </a>
+            </button>
             <span className="text-gray-300"><i className="fas fa-chevron-right text-xs"></i></span>
             <span className="text-gray-900 font-medium">{testData.title}</span>
           </div>
@@ -348,9 +348,9 @@ function TestDetail() {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gray-900">Bảng xếp hạng</h2>
-                <a href="#" className="text-sm text-blue-500 hover:text-blue-600 font-medium flex items-center gap-1">
+                <button className="text-sm text-blue-500 hover:text-blue-600 font-medium flex items-center gap-1">
                   Xem tất cả <i className="fas fa-arrow-right"></i>
-                </a>
+                </button>
               </div>
               <div className="bg-white rounded-xl border border-gray-100 divide-y divide-gray-100">
                 {testData.leaderboard.map((item) => (

@@ -181,20 +181,20 @@ const Dashboard = () => {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          <a href="#" className="flex items-center gap-3" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>
+          <button className="flex items-center gap-3" onClick={() => navigate('/dashboard')}>
             <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
               <i className="fas fa-graduation-cap text-white text-lg"></i>
             </div>
             <div className="text-xl font-bold text-gray-900 hidden sm:block">EnglishTest <span className="text-blue-500">Pro</span></div>
-          </a>
+          </button>
 
           <nav className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              <li><a href="#" className="px-4 py-2 rounded-lg text-sm font-medium text-blue-600 bg-blue-50" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>Dashboard</a></li>
-              <li><a href="#" className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={(e) => { e.preventDefault(); }}>Bài thi</a></li>
-              <li><a href="#" className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={(e) => { e.preventDefault(); }}>Luyện tập</a></li>
-              <li><a href="#" className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={(e) => { e.preventDefault(); }}>Kết quả</a></li>
-              <li><a href="#" className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={(e) => { e.preventDefault(); }}>Khóa học</a></li>
+              <li><button className="px-4 py-2 rounded-lg text-sm font-medium text-blue-600 bg-blue-50" onClick={() => navigate('/dashboard')}>Dashboard</button></li>
+              <li><button className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Bài thi</button></li>
+              <li><button className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Luyện tập</button></li>
+              <li><button className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Kết quả</button></li>
+              <li><button className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Khóa học</button></li>
             </ul>
           </nav>
 
@@ -226,7 +226,7 @@ const Dashboard = () => {
         <div className="flex-1 min-w-0">
           {/* Welcome Section */}
           <div className="bg-gradient-to-r from-blue-600 via-blue-500 to-purple-500 rounded-xl md:rounded-2xl p-4 md:p-6 mb-4 md:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml,...')] opacity-10"></div>
+            <div className="absolute inset-0 bg-blue-900/10"></div>
             <div className="relative z-10">
               <h1 className="text-lg md:text-2xl font-bold mb-1 md:mb-2">Xin chào, Nguyen Van A! 👋</h1>
               <p className="text-blue-100 text-xs md:text-sm">"Success is the sum of small efforts repeated day in and day out."</p>
