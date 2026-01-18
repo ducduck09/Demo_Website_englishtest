@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import '../styles/TestUI.css';
 import SectionNavigation from '../components/SectionNavigation';
 
 function TestUI() {
@@ -224,41 +223,41 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
     return testData.questions.map((q, index) => (
       <div
         key={q.id}
-        className={`progress-circle ${answers[q.id] ? 'answered' : ''}`}
+        className={`w-2.5 h-2.5 rounded-full ${answers[q.id] ? 'bg-green-500' : 'bg-gray-300'}`}
       />
     ));
   };
 
   return (
-    <div className="test-ui-page">
+    <div className="min-h-screen bg-slate-100 flex flex-col">
       <SectionNavigation currentSection="reading" />
       {/* Top Bar */}
-      <div className="top-bar">
-        <div className="top-bar-left">
-          <div className="test-title">{testData.title}</div>
-          <div className="progress-info">
-            <div className="progress-circles">
+      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm px-3 md:px-6 py-2 md:py-3 flex flex-wrap items-center justify-between gap-2 md:gap-4">
+        <div className="flex items-center gap-2 md:gap-6 flex-wrap">
+          <div className="font-semibold text-gray-900 text-sm md:text-base hidden sm:block">{testData.title}</div>
+          <div className="hidden sm:flex items-center gap-3">
+            <div className="flex gap-1">
               {getProgressCircles()}
             </div>
-            <span className="progress-text">
+            <span className="text-sm text-gray-500">
               {getAnsweredCount()}/{testData.questions.length} answered
             </span>
           </div>
         </div>
-        <div className="top-bar-right">
-          <div className="timer">
+        <div className="flex items-center gap-2 md:gap-3">
+          <div className={`flex items-center gap-1 md:gap-2 px-2 md:px-4 py-1.5 md:py-2 rounded-lg font-mono text-sm md:text-lg font-bold ${timeRemaining < 300 ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'}`}>
             <i className="fas fa-clock"></i>
             <span>{formatTime(timeRemaining)}</span>
           </div>
           <button 
-            className="btn btn-secondary" 
+            className="px-3 md:px-5 py-2 md:py-2.5 bg-white border border-gray-200 rounded-lg text-gray-700 font-medium hover:bg-gray-50 hover:border-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base" 
             onClick={handleSubmit}
             disabled={getAnsweredCount() === 0}
           >
             Nộp bài
           </button>
           <button 
-            className="settings-btn"
+            className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center text-gray-500"
             onClick={() => setShowSettings(true)}
           >
             <i className="fas fa-cog"></i>
@@ -267,129 +266,134 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
       </div>
 
       {/* Main Content */}
-      <div className="main-content">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-auto">
         {/* Left Panel - Reading Passage */}
-        <div className="left-panel">
-          <div className="passage-header">
-            <div className="passage-title">{testData.passage.title}</div>
-            <div className="reading-time">
+        <div className="w-full lg:w-1/2 bg-white border-b lg:border-b-0 lg:border-r border-gray-200 flex flex-col">
+          <div className="p-4 md:p-6 border-b border-gray-100">
+            <div className="text-lg md:text-xl font-bold text-gray-900 mb-1">{testData.passage.title}</div>
+            <div className="flex items-center gap-1 text-xs md:text-sm text-gray-500">
               <i className="far fa-clock"></i>
               {testData.passage.readingTime}
             </div>
           </div>
 
-          <div className="toolbar">
-            <div className="toolbar-group">
-              <span className="toolbar-label">Font size:</span>
-              <button className="font-btn" onClick={() => changeFontSize(-1)}>A-</button>
-              <button className="font-btn" onClick={() => changeFontSize(0)}>A</button>
-              <button className="font-btn" onClick={() => changeFontSize(1)}>A+</button>
+          <div className="px-3 md:px-6 py-2 md:py-3 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2 md:gap-4 bg-slate-50">
+            <div className="flex items-center gap-2 md:gap-3">
+              <span className="text-xs font-medium text-gray-500 hidden sm:inline">Font size:</span>
+              <button className="w-7 h-7 md:w-8 md:h-8 rounded bg-white border border-gray-200 hover:bg-gray-50 text-xs md:text-sm font-medium" onClick={() => changeFontSize(-1)}>A-</button>
+              <button className="w-7 h-7 md:w-8 md:h-8 rounded bg-white border border-gray-200 hover:bg-gray-50 text-xs md:text-sm font-medium" onClick={() => changeFontSize(0)}>A</button>
+              <button className="w-7 h-7 md:w-8 md:h-8 rounded bg-white border border-gray-200 hover:bg-gray-50 text-xs md:text-sm font-medium" onClick={() => changeFontSize(1)}>A+</button>
             </div>
-            <div className="toolbar-group">
-              <span className="toolbar-label">Highlight:</span>
+            <div className="hidden md:flex items-center gap-3">
+              <span className="text-xs font-medium text-gray-500">Highlight:</span>
               <div 
-                className="highlight-color yellow" 
+                className={`w-5 h-5 md:w-6 md:h-6 rounded-full bg-yellow-300 cursor-pointer border-2 ${currentHighlightColor === 'yellow' ? 'border-gray-800' : 'border-transparent'}`}
                 onClick={() => setCurrentHighlightColor('yellow')}
-                style={{ borderColor: currentHighlightColor === 'yellow' ? '#1F2937' : 'transparent' }}
               />
               <div 
-                className="highlight-color green"
+                className={`w-5 h-5 md:w-6 md:h-6 rounded-full bg-green-300 cursor-pointer border-2 ${currentHighlightColor === 'green' ? 'border-gray-800' : 'border-transparent'}`}
                 onClick={() => setCurrentHighlightColor('green')}
-                style={{ borderColor: currentHighlightColor === 'green' ? '#1F2937' : 'transparent' }}
               />
               <div 
-                className="highlight-color blue"
+                className={`w-5 h-5 md:w-6 md:h-6 rounded-full bg-blue-300 cursor-pointer border-2 ${currentHighlightColor === 'blue' ? 'border-gray-800' : 'border-transparent'}`}
                 onClick={() => setCurrentHighlightColor('blue')}
-                style={{ borderColor: currentHighlightColor === 'blue' ? '#1F2937' : 'transparent' }}
               />
               <div 
-                className="highlight-color pink"
+                className={`w-5 h-5 md:w-6 md:h-6 rounded-full bg-pink-300 cursor-pointer border-2 ${currentHighlightColor === 'pink' ? 'border-gray-800' : 'border-transparent'}`}
                 onClick={() => setCurrentHighlightColor('pink')}
-                style={{ borderColor: currentHighlightColor === 'pink' ? '#1F2937' : 'transparent' }}
               />
             </div>
-            <button className="toolbar-icon-btn" title="Add note">
-              <i className="fas fa-sticky-note"></i>
-            </button>
-            <button className="toolbar-icon-btn" title="Print">
-              <i className="fas fa-print"></i>
-            </button>
+            <div className="hidden md:flex gap-1">
+              <button className="w-7 h-7 md:w-8 md:h-8 rounded bg-white border border-gray-200 hover:bg-gray-50 text-gray-500" title="Add note">
+                <i className="fas fa-sticky-note"></i>
+              </button>
+              <button className="w-7 h-7 md:w-8 md:h-8 rounded bg-white border border-gray-200 hover:bg-gray-50 text-gray-500" title="Print">
+                <i className="fas fa-print"></i>
+              </button>
+            </div>
           </div>
 
-          <div className="reading-area">
+          <div className="flex-1 overflow-y-auto p-4 md:p-6">
             <div 
-              className="passage-content" 
+              className="prose prose-slate max-w-none" 
               style={{ 
                 fontSize: `${fontSize}px`,
                 fontFamily: settings.fontFamily
               }}
             >
-              <h2>{testData.passage.title}</h2>
+              <h2 className="text-lg md:text-xl font-bold text-gray-900 mb-3 md:mb-4">{testData.passage.title}</h2>
               {testData.passage.content.split('\n\n').map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+                <p key={index} className="mb-3 md:mb-4 leading-relaxed text-gray-700 text-sm md:text-base">{paragraph}</p>
               ))}
             </div>
           </div>
 
-          <div className="passage-footer">
-            <div className="word-count">{testData.passage.wordCount} words</div>
-            <div className="difficulty-badge">{testData.passage.difficulty}</div>
+          <div className="px-3 md:px-6 py-2 md:py-3 border-t border-gray-100 flex items-center justify-between bg-slate-50">
+            <div className="text-xs md:text-sm text-gray-500">{testData.passage.wordCount} words</div>
+            <div className="px-2 md:px-3 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded-full">{testData.passage.difficulty}</div>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="divider"></div>
+        <div className="hidden lg:block w-1 bg-slate-200 cursor-col-resize hover:bg-blue-500 transition-colors"></div>
 
         {/* Right Panel - Questions */}
-        <div className="right-panel">
-          <div className="question-tabs">
+        <div className="w-full lg:w-1/2 bg-slate-50 flex flex-col">
+          <div className="flex border-b border-gray-200 bg-white overflow-x-auto">
             <div 
-              className={`question-tab ${activeTab === 0 ? 'active' : ''}`}
+              className={`flex-1 min-w-0 px-2 md:px-4 py-2 md:py-3 text-center text-xs md:text-sm font-medium cursor-pointer transition-colors whitespace-nowrap ${activeTab === 0 ? 'text-blue-600 border-b-2 border-blue-500 bg-blue-50' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'}`}
               onClick={() => setActiveTab(0)}
             >
-              Questions 1-4
+              Q 1-4
             </div>
             <div 
-              className={`question-tab ${activeTab === 1 ? 'active' : ''}`}
+              className={`flex-1 min-w-0 px-2 md:px-4 py-2 md:py-3 text-center text-xs md:text-sm font-medium cursor-pointer transition-colors whitespace-nowrap ${activeTab === 1 ? 'text-blue-600 border-b-2 border-blue-500 bg-blue-50' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'}`}
               onClick={() => setActiveTab(1)}
             >
-              Questions 5-7
+              Q 5-7
             </div>
             <div 
-              className={`question-tab ${activeTab === 2 ? 'active' : ''}`}
+              className={`flex-1 min-w-0 px-2 md:px-4 py-2 md:py-3 text-center text-xs md:text-sm font-medium cursor-pointer transition-colors whitespace-nowrap ${activeTab === 2 ? 'text-blue-600 border-b-2 border-blue-500 bg-blue-50' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'}`}
               onClick={() => setActiveTab(2)}
             >
-              Questions 8-10
+              Q 8-10
             </div>
           </div>
 
-          <div className="questions-area">
+          <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-3 md:space-y-4">
             {testData.questions.map((question, index) => (
               <div 
                 key={question.id}
-                className={`question-card ${answers[question.id] ? 'active' : ''}`}
+                className={`bg-white rounded-xl border p-3 md:p-5 transition-all ${answers[question.id] ? 'border-green-300 shadow-md' : 'border-gray-200'}`}
               >
-                <div className="question-header">
-                  <div className="question-number">Question {question.id}</div>
-                  <label className="mark-review">
+                <div className="flex items-center justify-between mb-2 md:mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className={`w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center text-xs md:text-sm font-bold ${answers[question.id] ? 'bg-green-500 text-white' : 'bg-slate-100 text-gray-600'}`}>
+                      {question.id}
+                    </span>
+                    <span className="text-xs md:text-sm font-medium text-gray-500">Question {question.id}</span>
+                  </div>
+                  <label className="flex items-center gap-1 md:gap-2 text-xs md:text-sm text-gray-500 cursor-pointer hover:text-amber-600">
                     <input 
                       type="checkbox"
+                      className="w-3 h-3 md:w-4 md:h-4 rounded border-gray-300 text-amber-500 focus:ring-amber-500"
                       checked={markedForReview.includes(question.id)}
                       onChange={() => toggleMarkForReview(question.id)}
                     />
-                    <span>Mark for review</span>
+                    <span className="hidden sm:inline">Mark for review</span>
+                    <i className="fas fa-flag sm:hidden"></i>
                   </label>
                 </div>
-                <div className="question-text">
+                <div className="text-gray-900 mb-3 md:mb-4 leading-relaxed text-sm md:text-base">
                   {question.text}
                 </div>
 
                 {question.type === 'multiple-choice' && (
-                  <div className="answer-options">
+                  <div className="space-y-2">
                     {question.options.map((option, optIndex) => (
                       <div 
                         key={optIndex}
-                        className={`answer-option ${answers[question.id] === option ? 'selected' : ''}`}
+                        className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${answers[question.id] === option ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'}`}
                         onClick={() => handleAnswerChange(question.id, option)}
                       >
                         <input 
@@ -398,37 +402,31 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
                           value={option}
                           checked={answers[question.id] === option}
                           onChange={() => handleAnswerChange(question.id, option)}
+                          className="w-4 h-4 text-blue-500 focus:ring-blue-500"
                         />
-                        <label>{option}</label>
+                        <label className="flex-1 text-gray-700 cursor-pointer">{option}</label>
                       </div>
                     ))}
                   </div>
                 )}
 
                 {question.type === 'true-false' && (
-                  <div className="answer-options">
+                  <div className="flex gap-3">
                     {question.options.map((option, optIndex) => (
-                      <div 
+                      <button 
                         key={optIndex}
-                        className={`answer-option ${answers[question.id] === option ? 'selected' : ''}`}
+                        className={`flex-1 py-3 rounded-lg border font-medium transition-all ${answers[question.id] === option ? 'border-blue-500 bg-blue-500 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'}`}
                         onClick={() => handleAnswerChange(question.id, option)}
                       >
-                        <input 
-                          type="radio"
-                          name={`question-${question.id}`}
-                          value={option}
-                          checked={answers[question.id] === option}
-                          onChange={() => handleAnswerChange(question.id, option)}
-                        />
-                        <label>{option}</label>
-                      </div>
+                        {option}
+                      </button>
                     ))}
                   </div>
                 )}
 
                 {question.type === 'dropdown' && (
                   <select
-                    className="dropdown-select"
+                    className="w-full p-3 border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     value={answers[question.id] || ''}
                     onChange={(e) => handleAnswerChange(question.id, e.target.value)}
                   >
@@ -444,20 +442,20 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
           </div>
 
           {/* Bottom Navigation */}
-          <div className="bottom-nav">
-            <div className="nav-buttons">
-              <button className="btn-nav">
+          <div className="p-3 md:p-4 bg-white border-t border-gray-200 flex items-center justify-between">
+            <div className="flex gap-2">
+              <button className="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors text-xs md:text-sm">
                 <i className="fas fa-chevron-left"></i>
-                Previous
+                <span className="hidden sm:inline">Previous</span>
               </button>
-              <button className="btn-nav btn-primary">
-                Next
+              <button className="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-xs md:text-sm">
+                <span className="hidden sm:inline">Next</span>
                 <i className="fas fa-chevron-right"></i>
               </button>
             </div>
-            <button className="btn-nav btn-questions">
+            <button className="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors text-xs md:text-sm">
               <i className="fas fa-list"></i>
-              All Questions
+              <span className="hidden sm:inline">All Questions</span>
             </button>
           </div>
         </div>
@@ -465,40 +463,46 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
 
       {/* Settings Modal */}
       {showSettings && (
-        <div className="modal-overlay show" onClick={() => setShowSettings(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <div className="modal-title">Reading Settings</div>
-              <button className="close-modal" onClick={() => setShowSettings(false)}>
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setShowSettings(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-4 md:p-5 border-b border-gray-100">
+              <div className="text-base md:text-lg font-semibold text-gray-900">Reading Settings</div>
+              <button className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-600" onClick={() => setShowSettings(false)}>
                 <i className="fas fa-times"></i>
               </button>
             </div>
-            <div className="modal-content">
-              <div className="setting-item">
-                <div className="setting-label">Dark Mode</div>
+            <div className="p-4 md:p-5 space-y-3 md:space-y-4">
+              <div className="flex items-center justify-between py-2">
+                <div className="font-medium text-gray-700">Dark Mode</div>
                 <div 
-                  className={`toggle-switch ${settings.darkMode ? 'active' : ''}`}
+                  className={`w-12 h-6 rounded-full cursor-pointer transition-colors ${settings.darkMode ? 'bg-blue-500' : 'bg-gray-200'}`}
                   onClick={() => toggleSetting('darkMode')}
-                />
+                >
+                  <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform mt-0.5 ${settings.darkMode ? 'translate-x-6' : 'translate-x-0.5'}`}></div>
+                </div>
               </div>
-              <div className="setting-item">
-                <div className="setting-label">Sync Scroll</div>
+              <div className="flex items-center justify-between py-2">
+                <div className="font-medium text-gray-700">Sync Scroll</div>
                 <div 
-                  className={`toggle-switch ${settings.syncScroll ? 'active' : ''}`}
+                  className={`w-12 h-6 rounded-full cursor-pointer transition-colors ${settings.syncScroll ? 'bg-blue-500' : 'bg-gray-200'}`}
                   onClick={() => toggleSetting('syncScroll')}
-                />
+                >
+                  <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform mt-0.5 ${settings.syncScroll ? 'translate-x-6' : 'translate-x-0.5'}`}></div>
+                </div>
               </div>
-              <div className="setting-item">
-                <div className="setting-label">Line Numbers</div>
+              <div className="flex items-center justify-between py-2">
+                <div className="font-medium text-gray-700">Line Numbers</div>
                 <div 
-                  className={`toggle-switch ${settings.lineNumbers ? 'active' : ''}`}
+                  className={`w-12 h-6 rounded-full cursor-pointer transition-colors ${settings.lineNumbers ? 'bg-blue-500' : 'bg-gray-200'}`}
                   onClick={() => toggleSetting('lineNumbers')}
-                />
+                >
+                  <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform mt-0.5 ${settings.lineNumbers ? 'translate-x-6' : 'translate-x-0.5'}`}></div>
+                </div>
               </div>
-              <div className="setting-item">
-                <div className="setting-label">Font Family</div>
+              <div className="flex items-center justify-between py-2">
+                <div className="font-medium text-gray-700">Font Family</div>
                 <select 
-                  className="font-select"
+                  className="p-2 border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-blue-500"
                   value={settings.fontFamily}
                   onChange={(e) => setSettings(prev => ({ ...prev, fontFamily: e.target.value }))}
                 >
@@ -514,8 +518,8 @@ Wind energy has experienced a parallel trajectory of rapid development and deplo
       )}
 
       {/* Toast Notification */}
-      <div className={`toast ${showToast ? 'show' : ''}`}>
-        <i className="fas fa-check-circle"></i>
+      <div className={`fixed bottom-6 right-6 flex items-center gap-2 px-4 py-3 bg-gray-800 text-white rounded-lg shadow-lg transition-all duration-300 ${showToast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+        <i className="fas fa-check-circle text-green-400"></i>
         <span>Your progress has been saved</span>
       </div>
     </div>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import '../styles/SectionNavigation.css';
 
 const SECTION_CONFIG = [
   {
@@ -37,10 +36,6 @@ const SectionNavigation = ({ currentSection, className = '' }) => {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const rootClassName = ['section-navigation', className]
-    .filter(Boolean)
-    .join(' ');
-
   const handleNavigate = (section) => {
     if (!id || section.id === currentSection) {
       return;
@@ -49,12 +44,12 @@ const SectionNavigation = ({ currentSection, className = '' }) => {
   };
 
   return (
-    <div className={rootClassName}>
-      <div className="section-navigation__header">
-        <span className="section-navigation__label">Chuyển nhanh giữa các kỹ năng</span>
-        <span className="section-navigation__hint">Click để mở phần cần luyện</span>
+    <div className={`bg-white rounded-xl md:rounded-[20px] p-3 md:p-5 px-3 md:px-6 mb-4 md:mb-6 shadow-lg border border-slate-800/[0.08] ${className}`}>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 md:mb-4 gap-1 md:gap-y-2">
+        <span className="font-semibold text-slate-900 text-sm md:text-base">Chuyển nhanh giữa các kỹ năng</span>
+        <span className="text-xs md:text-sm text-gray-500">Click để mở phần cần luyện</span>
       </div>
-      <div className="section-navigation__list">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
         {SECTION_CONFIG.map((section, index) => {
           const isActive = section.id === currentSection;
           const order = (index + 1).toString().padStart(2, '0');
@@ -62,20 +57,28 @@ const SectionNavigation = ({ currentSection, className = '' }) => {
             <button
               key={section.id}
               type="button"
-              className={`section-navigation__item ${isActive ? 'active' : ''}`}
+              className={`flex items-center gap-2 md:gap-3.5 rounded-xl md:rounded-2xl p-2 md:p-3.5 px-2.5 md:px-4 font-semibold transition-all duration-200 border ${
+                isActive 
+                  ? 'bg-slate-800 text-white border-slate-900' 
+                  : 'bg-slate-50 text-slate-900 border-transparent hover:border-indigo-600/40 hover:shadow-lg hover:shadow-indigo-600/10'
+              } ${!id || isActive ? 'cursor-default opacity-90' : 'cursor-pointer'}`}
               onClick={() => handleNavigate(section)}
               disabled={!id || isActive}
               aria-current={isActive ? 'step' : undefined}
             >
-              <div className="section-navigation__index">{order}</div>
-              <div className="section-navigation__icon">
+              <div className="hidden md:block text-[0.85rem] font-bold min-w-[2.4ch]">{order}</div>
+              <div className={`w-8 h-8 md:w-[42px] md:h-[42px] rounded-lg md:rounded-xl flex items-center justify-center text-sm md:text-base ${
+                isActive 
+                  ? 'bg-white/15 text-white' 
+                  : 'bg-indigo-600/10 text-indigo-600'
+              }`}>
                 <i className={`fas ${section.icon}`}></i>
               </div>
-              <div className="section-navigation__text">
-                <span className="section-navigation__title">{section.label}</span>
-                <span className="section-navigation__helper">{section.helper}</span>
+              <div className="flex-1 flex flex-col text-left">
+                <span className="text-xs md:text-base">{section.label}</span>
+                <span className="text-[10px] md:text-[0.85rem] opacity-80 hidden sm:block">{section.helper}</span>
               </div>
-              <div className="section-navigation__chevron">
+              <div className="opacity-70 hidden md:block">
                 <i className="fas fa-arrow-right"></i>
               </div>
             </button>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import '../styles/TestDetail.css';
 
 function TestDetail() {
   const navigate = useNavigate();
@@ -161,6 +160,25 @@ function TestDetail() {
     }
   };
 
+  const getSkillColor = (color) => {
+    switch (color) {
+      case 'listening': return 'bg-blue-100 text-blue-500';
+      case 'reading': return 'bg-green-100 text-green-500';
+      case 'speaking': return 'bg-purple-100 text-purple-500';
+      case 'writing': return 'bg-orange-100 text-orange-500';
+      default: return 'bg-gray-100 text-gray-500';
+    }
+  };
+
+  const getRankBadgeColor = (badge) => {
+    switch (badge) {
+      case 'gold': return 'bg-gradient-to-r from-yellow-400 to-amber-500 text-white';
+      case 'silver': return 'bg-gradient-to-r from-gray-300 to-gray-400 text-white';
+      case 'bronze': return 'bg-gradient-to-r from-amber-600 to-amber-700 text-white';
+      default: return 'bg-gray-100 text-gray-600';
+    }
+  };
+
   const renderStars = (rating) => {
     const stars = [];
     const fullStars = Math.floor(rating);
@@ -168,132 +186,136 @@ function TestDetail() {
     
     for (let i = 1; i <= 5; i++) {
       if (i <= fullStars) {
-        stars.push(<i key={i} className="fas fa-star"></i>);
+        stars.push(<i key={i} className="fas fa-star text-amber-400"></i>);
       } else if (i === fullStars + 1 && hasHalfStar) {
-        stars.push(<i key={i} className="fas fa-star-half-alt"></i>);
+        stars.push(<i key={i} className="fas fa-star-half-alt text-amber-400"></i>);
       } else {
-        stars.push(<i key={i} className="far fa-star"></i>);
+        stars.push(<i key={i} className="far fa-star text-gray-300"></i>);
       }
     }
     return stars;
   };
 
   return (
-    <div className="test-detail-page">
+    <div className="min-h-screen bg-slate-50">
       {/* Header */}
-      <header>
-        <div className="header-content">
-          <a href="#" className="logo" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>
-            <div className="logo-icon">
-              <i className="fas fa-graduation-cap"></i>
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <a href="#" className="flex items-center gap-3" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+              <i className="fas fa-graduation-cap text-white text-lg"></i>
             </div>
-            <div className="logo-text">EnglishTest <span>Pro</span></div>
+            <div className="text-xl font-bold text-gray-900">EnglishTest <span className="text-blue-500">Pro</span></div>
           </a>
-          <div className="header-right">
-            <div className="user-info">
-              <div className="user-avatar">NA</div>
-              <div className="user-name">Nguyen Van A</div>
-            </div>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">NA</div>
+            <div className="text-sm font-medium text-gray-700">Nguyen Van A</div>
           </div>
         </div>
       </header>
 
       {/* Breadcrumb */}
-      <div className="breadcrumb-container">
-        <div className="breadcrumb">
-          <a href="#" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>
-            <i className="fas fa-home"></i> Dashboard
-          </a>
-          <span className="breadcrumb-separator"><i className="fas fa-chevron-right"></i></span>
-          <span className="breadcrumb-current">{testData.title}</span>
+      <div className="bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 py-3">
+          <div className="flex items-center gap-2 text-sm">
+            <a href="#" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }} className="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition-colors">
+              <i className="fas fa-home"></i> Dashboard
+            </a>
+            <span className="text-gray-300"><i className="fas fa-chevron-right text-xs"></i></span>
+            <span className="text-gray-900 font-medium">{testData.title}</span>
+          </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <main>
-        <div className="test-layout">
+      <main className="max-w-7xl mx-auto px-6 py-8">
+        <div className="flex gap-8">
           {/* Left Column */}
-          <div className="test-main">
+          <div className="flex-1 min-w-0 space-y-8">
             {/* Test Header */}
-            <div className="test-header-card">
-              <div className="test-thumbnail">
-                <img src={testData.thumbnail} alt={testData.title} />
-                <span className="difficulty-badge">{testData.difficulty}</span>
-              </div>
-              <div className="test-info">
-                <div className="test-title-row">
-                  <h1 className="test-title">{testData.title}</h1>
-                  {testData.verified && (
-                    <span className="verified-badge">
-                      <i className="fas fa-check-circle"></i> Verified
-                    </span>
-                  )}
+            <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+              <div className="flex flex-col md:flex-row">
+                <div className="relative md:w-80 h-52 md:h-auto shrink-0">
+                  <img src={testData.thumbnail} alt={testData.title} className="w-full h-full object-cover" />
+                  <span className="absolute top-4 left-4 px-3 py-1 bg-amber-500 text-white text-xs font-semibold rounded-full">{testData.difficulty}</span>
                 </div>
-                <div className="test-meta">
-                  <div className="meta-item">
-                    <i className="fas fa-signal"></i>
-                    <span>Cấp độ: <strong>{testData.level}</strong></span>
+                <div className="p-6 flex-1">
+                  <div className="flex items-start gap-3 mb-4">
+                    <h1 className="text-2xl font-bold text-gray-900 flex-1">{testData.title}</h1>
+                    {testData.verified && (
+                      <span className="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-600 text-xs font-semibold rounded-full whitespace-nowrap">
+                        <i className="fas fa-check-circle"></i> Verified
+                      </span>
+                    )}
                   </div>
-                  <div className="meta-item">
-                    <i className="fas fa-clock"></i>
-                    <span>Thời gian: <strong>{testData.duration}</strong></span>
+                  <div className="flex flex-wrap gap-4 mb-4 text-sm text-gray-600">
+                    <div className="flex items-center gap-2">
+                      <i className="fas fa-signal text-blue-500"></i>
+                      <span>Cấp độ: <strong className="text-gray-900">{testData.level}</strong></span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <i className="fas fa-clock text-blue-500"></i>
+                      <span>Thời gian: <strong className="text-gray-900">{testData.duration}</strong></span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <i className="fas fa-users text-blue-500"></i>
+                      <span><strong className="text-gray-900">{testData.attemptCount.toLocaleString()}</strong> người đã làm</span>
+                    </div>
                   </div>
-                  <div className="meta-item">
-                    <i className="fas fa-users"></i>
-                    <span><strong>{testData.attemptCount.toLocaleString()}</strong> người đã làm</span>
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="flex gap-0.5">{renderStars(testData.rating)}</div>
+                    <span className="text-sm text-gray-500">{testData.rating} ({testData.reviewCount} đánh giá)</span>
                   </div>
+                  <p className="text-gray-600 text-sm leading-relaxed">{testData.description}</p>
                 </div>
-                <div className="rating-display">
-                  <div className="stars">{renderStars(testData.rating)}</div>
-                  <span className="rating-count">{testData.rating} ({testData.reviewCount} đánh giá)</span>
-                </div>
-                <p className="test-description">{testData.description}</p>
               </div>
             </div>
 
             {/* Skills Breakdown */}
-            <div className="skills-section">
-              <h2 className="section-title">Bạn sẽ làm gì trong bài test này</h2>
-              <div className="skills-grid">
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-4">Bạn sẽ làm gì trong bài test này</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {testData.skills.map((skill) => (
                   <div
                     key={skill.id}
-                    className={`skill-card ${expandedSkills.includes(skill.id) ? 'expanded' : ''}`}
+                    className={`bg-white rounded-xl border border-gray-100 p-5 cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${expandedSkills.includes(skill.id) ? 'ring-2 ring-blue-500/20' : ''}`}
                     onClick={() => toggleSkill(skill.id)}
                   >
-                    <div className="skill-header">
-                      <div className="skill-icon-title">
-                        <div className={`skill-icon ${skill.color}`}>
-                          <i className={`fas ${skill.icon}`}></i>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${getSkillColor(skill.color)}`}>
+                          <i className={`fas ${skill.icon} text-xl`}></i>
                         </div>
                         <div>
-                          <div className="skill-name">{skill.name}</div>
-                          <div className="skill-time">{skill.time}</div>
+                          <div className="font-semibold text-gray-900">{skill.name}</div>
+                          <div className="text-sm text-gray-500">{skill.time}</div>
                         </div>
                       </div>
-                      <i className="fas fa-chevron-down expand-icon"></i>
+                      <i className={`fas fa-chevron-down text-gray-400 transition-transform duration-200 ${expandedSkills.includes(skill.id) ? 'rotate-180' : ''}`}></i>
                     </div>
-                    <div className="skill-details">
-                      {Object.entries(skill.details).map(([key, value]) => (
-                        <div key={key} className="detail-item">
-                          <span className="detail-label">
-                            {key === 'questions' && 'Số câu hỏi:'}
-                            {key === 'parts' && 'Số phần:'}
-                            {key === 'types' && 'Dạng câu hỏi:'}
-                            {key === 'scoring' && 'Chấm điểm:'}
-                            {key === 'task1' && 'Task 1:'}
-                            {key === 'task2' && 'Task 2:'}
-                            {key === 'part1' && 'Part 1:'}
-                            {key === 'part2' && 'Part 2:'}
-                            {key === 'part3' && 'Part 3:'}
-                          </span>
-                          <span className="detail-value">{value}</span>
-                        </div>
-                      ))}
+                    <div className={`overflow-hidden transition-all duration-300 ${expandedSkills.includes(skill.id) ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'}`}>
+                      <div className="pt-3 border-t border-gray-100 space-y-2">
+                        {Object.entries(skill.details).map(([key, value]) => (
+                          <div key={key} className="flex justify-between text-sm">
+                            <span className="text-gray-500">
+                              {key === 'questions' && 'Số câu hỏi:'}
+                              {key === 'parts' && 'Số phần:'}
+                              {key === 'types' && 'Dạng câu hỏi:'}
+                              {key === 'scoring' && 'Chấm điểm:'}
+                              {key === 'task1' && 'Task 1:'}
+                              {key === 'task2' && 'Task 2:'}
+                              {key === 'part1' && 'Part 1:'}
+                              {key === 'part2' && 'Part 2:'}
+                              {key === 'part3' && 'Part 3:'}
+                            </span>
+                            <span className="font-medium text-gray-900">{value}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                     <button
                       type="button"
-                      className="skill-card-link"
+                      className="mt-3 w-full py-2 text-sm text-blue-500 font-medium hover:text-blue-600 flex items-center justify-center gap-2"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleOpenSection(skill.name);
@@ -308,89 +330,89 @@ function TestDetail() {
             </div>
 
             {/* Requirements */}
-            <div className="requirements-section">
-              <h2 className="section-title">Bạn cần chuẩn bị</h2>
-              <div className="requirements-list">
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-4">Bạn cần chuẩn bị</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {testData.requirements.map((req, index) => (
-                  <div key={index} className="requirement-item">
-                    <div className="requirement-icon">
+                  <div key={index} className="flex items-center gap-4 bg-white rounded-xl border border-gray-100 p-4">
+                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-500">
                       <i className={`fas ${req.icon}`}></i>
                     </div>
-                    <span className="requirement-text">{req.text}</span>
+                    <span className="text-sm text-gray-700">{req.text}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Leaderboard Preview */}
-            <div className="leaderboard-section">
-              <div className="leaderboard-header">
-                <h2 className="section-title" style={{ marginBottom: 0 }}>Bảng xếp hạng</h2>
-                <a href="#" className="view-all-link">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-bold text-gray-900">Bảng xếp hạng</h2>
+                <a href="#" className="text-sm text-blue-500 hover:text-blue-600 font-medium flex items-center gap-1">
                   Xem tất cả <i className="fas fa-arrow-right"></i>
                 </a>
               </div>
-              <div className="leaderboard-list">
+              <div className="bg-white rounded-xl border border-gray-100 divide-y divide-gray-100">
                 {testData.leaderboard.map((item) => (
-                  <div key={item.rank} className="leaderboard-item">
-                    <div className={`rank-badge ${item.badge}`}>{item.rank}</div>
-                    <div className="leaderboard-avatar">{item.avatar}</div>
-                    <div className="leaderboard-info">
-                      <div className="leaderboard-name">{item.name}</div>
-                      <div className="leaderboard-date">{item.date}</div>
+                  <div key={item.rank} className="flex items-center gap-4 p-4 hover:bg-slate-50 transition-colors">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${getRankBadgeColor(item.badge)}`}>{item.rank}</div>
+                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">{item.avatar}</div>
+                    <div className="flex-1">
+                      <div className="font-medium text-gray-900">{item.name}</div>
+                      <div className="text-xs text-gray-500">{item.date}</div>
                     </div>
-                    <div className="leaderboard-score">{item.score}</div>
+                    <div className="text-lg font-bold text-blue-500">{item.score}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Reviews */}
-            <div className="reviews-section">
-              <div className="reviews-header">
-                <h2 className="section-title" style={{ marginBottom: 0 }}>Đánh giá từ học viên</h2>
-                <div className="rating-summary">
-                  <div className="rating-number">{testData.rating}</div>
-                  <div className="rating-info">
-                    <div className="stars">{renderStars(testData.rating)}</div>
-                    <div className="rating-count">{testData.reviewCount} đánh giá</div>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-bold text-gray-900">Đánh giá từ học viên</h2>
+                <div className="flex items-center gap-3">
+                  <div className="text-3xl font-bold text-gray-900">{testData.rating}</div>
+                  <div>
+                    <div className="flex gap-0.5">{renderStars(testData.rating)}</div>
+                    <div className="text-sm text-gray-500">{testData.reviewCount} đánh giá</div>
                   </div>
                 </div>
               </div>
-              <div className="review-list">
+              <div className="space-y-4">
                 {testData.reviews.map((review) => (
-                  <div key={review.id} className="review-item">
-                    <div className="review-header">
-                      <div className="review-avatar">{review.avatar}</div>
-                      <div className="review-user-info">
-                        <div className="review-name">{review.name}</div>
-                        <div className="review-date">{review.date}</div>
+                  <div key={review.id} className="bg-white rounded-xl border border-gray-100 p-5">
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">{review.avatar}</div>
+                      <div className="flex-1">
+                        <div className="font-medium text-gray-900">{review.name}</div>
+                        <div className="text-xs text-gray-500">{review.date}</div>
                       </div>
-                      <div className="review-stars">{renderStars(review.rating)}</div>
+                      <div className="flex gap-0.5">{renderStars(review.rating)}</div>
                     </div>
-                    <p className="review-text">{review.text}</p>
+                    <p className="text-gray-600 text-sm leading-relaxed">{review.text}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Related Tests */}
-            <div className="related-section">
-              <h2 className="section-title">Các bài test liên quan</h2>
-              <div className="related-scroll">
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-4">Các bài test liên quan</h2>
+              <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
                 {testData.relatedTests.map((test) => (
                   <div
                     key={test.id}
-                    className="related-card"
+                    className="flex-shrink-0 w-48 bg-white rounded-xl border border-gray-100 p-4 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                     onClick={() => navigate(`/test/${test.id}`)}
                   >
-                    <div className="related-thumbnail">
+                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-500 mb-3">
                       <i className={`fas ${test.icon}`}></i>
                     </div>
-                    <div className="related-title">{test.title}</div>
-                    <div className="related-meta">
-                      <span><i className="fas fa-clock"></i> {test.time}</span>
-                      <span><i className="fas fa-star"></i> {test.rating}</span>
+                    <div className="font-medium text-gray-900 text-sm mb-2 line-clamp-2">{test.title}</div>
+                    <div className="flex items-center gap-3 text-xs text-gray-500">
+                      <span className="flex items-center gap-1"><i className="fas fa-clock"></i> {test.time}</span>
+                      <span className="flex items-center gap-1"><i className="fas fa-star text-amber-400"></i> {test.rating}</span>
                     </div>
                   </div>
                 ))}
@@ -399,34 +421,37 @@ function TestDetail() {
           </div>
 
           {/* Right Sidebar */}
-          <div className="test-sidebar">
+          <div className="w-80 shrink-0 hidden lg:block space-y-6">
             {/* Start Card */}
-            <div className="start-card">
-              <h3 className="start-card-title">Sẵn sàng bắt đầu?</h3>
-              <div className="time-estimate">
-                <i className="fas fa-hourglass-half"></i>
-                <span>Thời gian: {testData.duration}</span>
+            <div className="bg-white rounded-2xl border border-gray-100 p-6 sticky top-24">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">Sẵn sàng bắt đầu?</h3>
+              <div className="flex items-center gap-2 text-gray-600 mb-4">
+                <i className="fas fa-hourglass-half text-blue-500"></i>
+                <span className="text-sm">Thời gian: {testData.duration}</span>
               </div>
-              <button className="btn-start" onClick={handleStartTest}>
+              <button className="w-full py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2" onClick={handleStartTest}>
                 <i className="fas fa-play-circle"></i>
                 <span>Bắt đầu bài test</span>
               </button>
 
-              <div className="important-notes">
-                <div className="notes-header" onClick={() => setNotesExpanded(!notesExpanded)}>
-                  <div className="notes-title">
+              <div className="mt-6">
+                <div className="flex items-center justify-between cursor-pointer py-2" onClick={() => setNotesExpanded(!notesExpanded)}>
+                  <div className="flex items-center gap-2 text-amber-600 font-medium text-sm">
                     <i className="fas fa-exclamation-triangle"></i>
                     Lưu ý quan trọng
                   </div>
                   <i
-                    className="fas fa-chevron-down"
-                    style={{ transform: notesExpanded ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }}
+                    className="fas fa-chevron-down text-gray-400 text-xs transition-transform duration-200"
+                    style={{ transform: notesExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
                   ></i>
                 </div>
-                <div className={`notes-content ${notesExpanded ? 'expanded' : ''}`}>
-                  <ul className="notes-list">
+                <div className={`overflow-hidden transition-all duration-300 ${notesExpanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+                  <ul className="mt-3 space-y-2">
                     {testData.importantNotes.map((note, index) => (
-                      <li key={index}>{note}</li>
+                      <li key={index} className="flex items-start gap-2 text-sm text-gray-600">
+                        <i className="fas fa-circle text-[4px] mt-2 text-gray-400"></i>
+                        {note}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -434,13 +459,13 @@ function TestDetail() {
             </div>
 
             {/* Creator Card */}
-            <div className="creator-card">
-              <div className="creator-title">TEST ĐƯỢC TẠO BỞI</div>
-              <div className="creator-info">
-                <div className="creator-avatar">{testData.creator.avatar}</div>
-                <div className="creator-details">
-                  <div className="creator-name">{testData.creator.name}</div>
-                  <div className="creator-credentials">{testData.creator.credentials}</div>
+            <div className="bg-white rounded-2xl border border-gray-100 p-6">
+              <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">TEST ĐƯỢC TẠO BỞI</div>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">{testData.creator.avatar}</div>
+                <div>
+                  <div className="font-semibold text-gray-900">{testData.creator.name}</div>
+                  <div className="text-sm text-gray-500">{testData.creator.credentials}</div>
                 </div>
               </div>
             </div>

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import '../styles/SpeakingRecording.css';
 import SectionNavigation from '../components/SectionNavigation';
 
 function SpeakingRecording() {
@@ -179,235 +178,236 @@ function SpeakingRecording() {
   };
 
   return (
-    <div className="speaking-recording-page">
+    <div className="font-sans bg-gray-50 text-gray-900 min-h-screen">
       {/* Top Navigation */}
-      <div className="top-nav">
-        <div className="logo">
-          <i className="fas fa-graduation-cap"></i>
+      <div className="h-16 bg-white border-b-2 border-gray-100 flex items-center justify-between px-8 fixed top-0 left-0 right-0 z-50">
+        <div className="flex items-center gap-2 text-xl font-bold text-blue-600">
+          <i className="fas fa-graduation-cap text-2xl"></i>
           EnglishTest Pro
         </div>
-        <div className="breadcrumb">
-          <div className="breadcrumb-item">Dashboard</div>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <div className="flex items-center gap-2">Dashboard</div>
           <i className="fas fa-chevron-right"></i>
-          <div className="breadcrumb-item">Speaking Test</div>
+          <div className="flex items-center gap-2">Speaking Test</div>
           <i className="fas fa-chevron-right"></i>
-          <div className="breadcrumb-item active">Recording</div>
+          <div className="flex items-center gap-2 text-gray-900 font-semibold">Recording</div>
         </div>
-        <div className="nav-right">
-          <div className="nav-icon">
+        <div className="flex items-center gap-4">
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-50 text-gray-500 cursor-pointer hover:bg-gray-100 hover:text-blue-600 transition-all">
             <i className="fas fa-bell"></i>
           </div>
-          <div className="nav-icon">
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-50 text-gray-500 cursor-pointer hover:bg-gray-100 hover:text-blue-600 transition-all">
             <i className="fas fa-cog"></i>
           </div>
-          <div className="user-avatar">NA</div>
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-blue-400 text-white flex items-center justify-center font-semibold cursor-pointer">NA</div>
         </div>
       </div>
 
       {/* Progress Header */}
-      <div className="progress-header">
-        <div className="skill-badge">
+      <div className="fixed top-16 left-0 right-0 h-20 bg-white shadow-sm flex items-center justify-between px-8 z-40">
+        <div className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-400 text-white px-5 py-2 rounded-full text-sm font-semibold">
           <i className="fas fa-microphone"></i>
           Speaking Test
         </div>
-        <div className="progress-section">
-          <div className="progress-label">Part {testData.currentPart} of {testData.totalParts} - Recording</div>
-          <div className="progress-bar-container">
-            <div className="progress-segment completed"></div>
-            <div className="progress-segment active"></div>
-            <div className="progress-segment"></div>
+        <div className="flex-1 max-w-lg mx-12">
+          <div className="text-xs text-gray-500 mb-2 text-center">Part {testData.currentPart} of {testData.totalParts} - Recording</div>
+          <div className="flex gap-2 items-center">
+            <div className="flex-1 h-2 rounded-full bg-emerald-500"></div>
+            <div className="flex-1 h-2 rounded-full bg-blue-600"></div>
+            <div className="flex-1 h-2 rounded-full bg-gray-200"></div>
           </div>
         </div>
-        <div className="timer-display">
-          <div className="timer-value">
-            <i className="fas fa-clock"></i>
+        <div className="flex flex-col items-end">
+          <div className="text-2xl font-bold text-blue-600 flex items-center gap-2">
+            <i className="fas fa-clock text-xl"></i>
             <span>{formatTime(recordTime)}</span>
           </div>
-          <div className="timer-label-small">speaking time</div>
+          <div className="text-xs text-gray-500">speaking time</div>
         </div>
       </div>
 
-      <div className="section-navigation-floating">
+      <div className="fixed top-36 left-1/2 -translate-x-1/2 z-30">
         <SectionNavigation currentSection="speaking" />
       </div>
 
       {/* Main Container */}
-      <div className="main-container">
+      <div className="pt-48 px-8 pb-8 max-w-7xl mx-auto grid grid-cols-[1fr_350px] gap-8">
         {/* Recording Phase */}
-        <div className="recording-phase">
+        <div>
           {/* Compact Prompt */}
-          <div className="compact-prompt">
-            <div className="prompt-icon">
-              <i className="fas fa-comment-dots"></i>
+          <div className="bg-white rounded-xl shadow-md p-4 mb-6 flex items-center gap-4">
+            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+              <i className="fas fa-comment-dots text-xl"></i>
             </div>
-            <div className="prompt-content">
-              <div className="prompt-label">Your Topic</div>
-              <div className="prompt-text">{testData.topic}</div>
+            <div className="flex-1">
+              <div className="text-xs text-gray-500 uppercase tracking-wider">Your Topic</div>
+              <div className="text-lg font-medium text-gray-900">{testData.topic}</div>
             </div>
-            <button className="expand-prompt" onClick={toggleFullPrompt}>
+            <button className="flex items-center gap-2 px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" onClick={toggleFullPrompt}>
               View full prompt
               <i className="fas fa-chevron-down"></i>
             </button>
           </div>
 
           {/* Recording Interface */}
-          <div className="recording-interface">
+          <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
             {/* Microphone Button */}
-            <div className="mic-container">
-              <div className="progress-ring-wrapper">
-                <svg className="circular-progress" viewBox="0 0 196 196">
-                  <circle className="progress-ring-bg" cx="98" cy="98" r="94"></circle>
-                  <circle
-                    className="progress-ring-fill"
-                    cx="98"
-                    cy="98"
-                    r="94"
-                    strokeDasharray="616"
-                    strokeDashoffset={getProgressOffset()}
-                  ></circle>
-                </svg>
-              </div>
-              <button className={`mic-button ${isRecording && !isPaused ? 'recording' : ''}`}>
+            <div className="relative w-48 h-48 mx-auto mb-6">
+              <svg className="w-full h-full" viewBox="0 0 196 196">
+                <circle className="fill-none stroke-gray-200" strokeWidth="8" cx="98" cy="98" r="94"></circle>
+                <circle
+                  className="fill-none stroke-blue-600 transition-all duration-500"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  cx="98"
+                  cy="98"
+                  r="94"
+                  strokeDasharray="616"
+                  strokeDashoffset={getProgressOffset()}
+                  style={{ transform: 'rotate(-90deg)', transformOrigin: 'center' }}
+                ></circle>
+              </svg>
+              <button className={`absolute inset-6 rounded-full border-4 flex items-center justify-center text-5xl transition-all ${isRecording && !isPaused ? 'bg-red-500 border-red-300 text-white animate-pulse' : 'bg-gray-100 border-gray-200 text-gray-400'}`}>
                 <i className={`fas fa-${isPaused ? 'pause' : 'microphone'}`}></i>
               </button>
             </div>
 
             {/* Timer Display */}
-            <div className="recording-timer">
-              <span className="current">{formatTime(recordTime)}</span>
-              <span className="total"> / 2:00</span>
+            <div className="text-4xl font-bold mb-4">
+              <span className="text-blue-600">{formatTime(recordTime)}</span>
+              <span className="text-gray-400 text-2xl"> / 2:00</span>
             </div>
 
             {/* Recording Status */}
             {isRecording && !isPaused && (
-              <div className="recording-status">
-                <div className="recording-dot"></div>
+              <div className="flex items-center justify-center gap-2 text-red-500 mb-4">
+                <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
                 Recording...
               </div>
             )}
 
             {isPaused && (
-              <div className="recording-status paused">
+              <div className="flex items-center justify-center gap-2 text-amber-500 mb-4">
                 <i className="fas fa-pause-circle"></i>
                 Paused
               </div>
             )}
 
             {/* Waveform Visualization */}
-            <div className="waveform-container">
+            <div className="flex items-center justify-center gap-1 h-20 mb-6">
               {waveformHeights.map((height, index) => (
                 <div
                   key={index}
-                  className="wave-bar"
+                  className="w-1.5 bg-blue-500 rounded-full transition-all duration-150"
                   style={{ height: `${height}px` }}
                 ></div>
               ))}
             </div>
 
             {/* Volume Meter */}
-            <div className="volume-meter">
-              <i className="fas fa-volume-up volume-icon"></i>
-              <div className="volume-bars">
+            <div className="flex items-center justify-center gap-3 mb-8">
+              <i className="fas fa-volume-up text-gray-400"></i>
+              <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((bar) => (
                   <div
                     key={bar}
-                    className={`volume-bar ${bar <= volumeLevel ? 'active' : ''}`}
+                    className={`w-2 h-4 rounded-sm transition-colors ${bar <= volumeLevel ? 'bg-emerald-500' : 'bg-gray-200'}`}
                   ></div>
                 ))}
               </div>
-              <span className="volume-label">{getVolumeLabel()}</span>
+              <span className="text-sm text-gray-500">{getVolumeLabel()}</span>
             </div>
 
             {/* Control Buttons */}
-            <div className="recording-controls">
-              <button className="control-btn pause-btn" onClick={pauseRecording}>
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <button className="flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors" onClick={pauseRecording}>
                 <i className={`fas fa-${isPaused ? 'play' : 'pause'}`}></i>
                 {isPaused ? 'Resume' : 'Pause'}
               </button>
-              <button className="control-btn stop-btn" onClick={stopRecording}>
+              <button className="flex items-center gap-2 px-6 py-3 bg-red-100 text-red-600 rounded-xl font-semibold hover:bg-red-200 transition-colors" onClick={stopRecording}>
                 <i className="fas fa-stop"></i>
                 Stop Early
               </button>
             </div>
 
             {/* Feedback Hints */}
-            <div className="feedback-hints">
-              <div className="hint-item success">
+            <div className="flex items-center justify-center gap-6 mb-6">
+              <div className="flex items-center gap-2 text-emerald-600 text-sm">
                 <i className="fas fa-check-circle"></i>
                 Volume detected
               </div>
-              <div className="hint-item active">
+              <div className="flex items-center gap-2 text-blue-600 text-sm">
                 <i className="fas fa-waveform-lines"></i>
                 Speech detected
               </div>
-              <div className="hint-item success">
+              <div className="flex items-center gap-2 text-emerald-600 text-sm">
                 <i className="fas fa-check"></i>
                 Clear audio quality
               </div>
             </div>
 
             {/* Ambient Hints */}
-            <div className="ambient-hints">
-              <div className="ambient-hint">Speak naturally at your own pace</div>
-              <div className="ambient-hint">You can stop early if you finish before 2:00</div>
+            <div className="text-sm text-gray-400 space-y-1">
+              <div>Speak naturally at your own pace</div>
+              <div>You can stop early if you finish before 2:00</div>
             </div>
           </div>
         </div>
 
         {/* Right Sidebar */}
-        <div className="right-sidebar">
+        <div className="space-y-6">
           {/* Simplified Criteria */}
-          <div className="criteria-card">
-            <div className="criteria-header">
-              <i className="fas fa-bullseye"></i>
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="flex items-center gap-2 text-lg font-bold text-gray-900 mb-4">
+              <i className="fas fa-bullseye text-blue-600"></i>
               Assessment Focus
             </div>
-            <div className="divider"></div>
+            <div className="h-px bg-gray-200 mb-4"></div>
 
             {testData.criteria.map((criterion, index) => (
-              <div key={index} className="criteria-item-simple">
-                <div className="criteria-icon">
+              <div key={index} className="flex items-center gap-3 py-3 border-b border-gray-100 last:border-0">
+                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
                   <i className={`fas fa-${criterion.icon}`}></i>
                 </div>
-                <div className="criteria-name-simple">{criterion.name}</div>
+                <div className="font-medium text-gray-900">{criterion.name}</div>
               </div>
             ))}
           </div>
 
           {/* Recording Stats */}
-          <div className="recording-stats">
-            <div className="stats-header">
-              <i className="fas fa-chart-line"></i>
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-4">
+              <i className="fas fa-chart-line text-blue-600"></i>
               Live Stats
             </div>
 
-            <div className="stat-item">
-              <span className="stat-label">Words spoken</span>
-              <span className="stat-value">~{wordCount}</span>
+            <div className="flex items-center justify-between py-3 border-b border-gray-100">
+              <span className="text-sm text-gray-500">Words spoken</span>
+              <span className="text-sm font-semibold text-gray-900">~{wordCount}</span>
             </div>
 
-            <div className="stat-item">
-              <span className="stat-label">Speaking time</span>
-              <span className="stat-value">{formatTime(120 - recordTime)}</span>
+            <div className="flex items-center justify-between py-3 border-b border-gray-100">
+              <span className="text-sm text-gray-500">Speaking time</span>
+              <span className="text-sm font-semibold text-gray-900">{formatTime(120 - recordTime)}</span>
             </div>
 
-            <div className="stat-item">
-              <span className="stat-label">Pause count</span>
-              <span className="stat-value">{pauseCount}</span>
+            <div className="flex items-center justify-between py-3 border-b border-gray-100">
+              <span className="text-sm text-gray-500">Pause count</span>
+              <span className="text-sm font-semibold text-gray-900">{pauseCount}</span>
             </div>
 
-            <div className="stat-item">
-              <span className="stat-label">Average pace</span>
-              <span className="stat-value good">{getAveragePace()} wpm</span>
+            <div className="flex items-center justify-between py-3">
+              <span className="text-sm text-gray-500">Average pace</span>
+              <span className="text-sm font-semibold text-emerald-600">{getAveragePace()} wpm</span>
             </div>
           </div>
 
           {/* Tips During Recording */}
-          <div className="tips-panel">
-            <div className="tips-heading">Tips</div>
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="text-sm font-semibold text-gray-700 mb-4">Tips</div>
             {testData.tips.map((tip, index) => (
-              <div key={index} className="tip-item-sidebar">
-                <i className="fas fa-check"></i>
+              <div key={index} className="flex items-start gap-2 text-sm text-gray-600 mb-2">
+                <i className="fas fa-check text-emerald-500 mt-0.5"></i>
                 {tip}
               </div>
             ))}
